@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML + JavaScript Classes</title>
+</head>
+<body>
+
+<h2>Open Console (Right click → Inspect → Console)</h2>
+
+<script>
+  class Parent {
+    showMessage() {
+      console.log("This is a NON-static method from Parent class");
+    }
+
+    static greet() {
+      console.log("This is a STATIC method from Parent class");
+    }
+  }
+
+  class Child extends Parent {
+    childMessage() {
+      console.log("This is a NON-static method from Child class");
+    }
+
+    static childGreet() {
+      console.log("This is a STATIC method from Child class");
+    }
+  }
+
+  // Access methods
+  Parent.greet();
+
+  let p = new Parent();
+  p.showMessage();
+
+  let c = new Child();
+  c.showMessage();       // inherited
+  c.childMessage();     // own method
+
+  Child.childGreet();
+</script>
+
+</body>
+</html>
